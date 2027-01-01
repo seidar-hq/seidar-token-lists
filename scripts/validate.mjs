@@ -14,6 +14,95 @@ const MAX_ICON_BYTES = 200 * 1024;
 
 const errors = [];
 const err = (msg) => errors.push(msg);
+const referencedIcons = new Set();
+const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+// A format check, not a full image decoder or SVG sanitizer.
+function matchesFormat(data, extension) {
+  if (extension === ".png") return data.subarray(0, 8).equals(pngSignature);
+  if (extension === ".webp") {
+    return data.length >= 12 && data.subarray(0, 4).equals(Buffer.from("RIFF")) && data.subarray(8, 12).equals(Buffer.from("WEBP"));
+  }
+  if (extension === ".svg") {
+    // SVG is XML rather than a format with binary magic bytes. Allow the
+    // usual XML declaration and comments, but require an SVG root, not HTML
+    // that happens to embed an SVG.
+    let text;
+    try { text = new TextDecoder("utf8", { fatal: true }).decode(data).trimStart(); } catch { return false; }
+    if (/^<\?xml\s/.test(text)) {
+      const end = text.indexOf("?>");
+      if (end === -1) return false;
+      text = text.slice(end + 2).trimStart();
+    }
+    while (text.startsWith("<!--")) {
+      const end = text.indexOf("-->");
+      if (end === -1) return false;
+      text = text.slice(end + 3).trimStart();
+    }
+    return /^<svg(?:\s|\/?>)/.test(text);
+  }
+  return false;
+}
+
+function validateIcon(icon, label, prefix) {
+  // Require a canonical repo-relative path and refuse symlinks in any
+  // component; a path supplied by a list must not read outside assets/.
+  if (typeof icon !== "string" || !icon.startsWith(prefix) || /[\\:\0]/.test(icon) ||
+      icon.split("/").some((part) => !part || part === "." || part === "..")) {
+    err(`${label}: icon must be a relative path under ${prefix}`);
+    return;
+  }
+  referencedIcons.add(icon);
+  const extension = path.extname(icon).toLowerCase();
+  if (![".png", ".svg", ".webp"].includes(extension)) {
+    err(`${label}: unsupported icon extension ${extension || "(none)"}: ${icon}`);
+    return;
+  }
+  try {
+    const parts = icon.split("/");
+    let iconPath = root;
+    for (const [idx, part] of parts.entries()) {
+      iconPath = path.join(iconPath, part);
+      const info = fs.lstatSync(iconPath);
+      if (info.isSymbolicLink() || (idx === parts.length - 1 ? !info.isFile() : !info.isDirectory())) {
+        err(`${label}: icon path must point to a regular file without symlinks: ${icon}`);
+        return;
+      }
+      if (idx === parts.length - 1) {
+        if (info.size === 0 || info.size > MAX_ICON_BYTES) {
+          err(`${label}: icon file size ${info.size} B out of bounds (1..${MAX_ICON_BYTES}): ${icon}`);
+          return;
+        }
+        const data = fs.readFileSync(iconPath);
+        if (data.length === 0 || data.length > MAX_ICON_BYTES) {
+          err(`${label}: icon file size ${data.length} B out of bounds (1..${MAX_ICON_BYTES}): ${icon}`);
+        } else if (!matchesFormat(data, extension)) {
+          err(`${label}: icon content does not match ${extension} format: ${icon}`);
+        }
+      }
+    }
+  } catch (e) {
+    err(`${label}: ${e.code === "ENOENT" ? "missing icon file" : "cannot read icon file"} ${icon}`);
+  }
+}
+
+function warnOrphans(relativeDir) {
+  const directory = path.join(root, relativeDir);
+  try {
+    const info = fs.lstatSync(directory);
+    if (info.isSymbolicLink() || !info.isDirectory()) {
+      err(`Expected an asset directory without symlinks: ${relativeDir}`);
+      return;
+    }
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const relative = `${relativeDir}/${entry.name}`;
+      if (!entry.isSymbolicLink() && entry.isDirectory()) warnOrphans(relative);
+      else if (!referencedIcons.has(relative)) console.warn(`Warning: orphaned icon file ${relative}`);
+    }
+  } catch (e) {
+    if (e.code !== "ENOENT") err(`Cannot inspect asset directory ${relativeDir}`);
+  }
+}
 
 function loadJson(file) {
   try {
@@ -59,19 +148,7 @@ if (tokensDoc) {
     if (!Array.isArray(t.tags) || t.tags.some((tag) => !VALID_TAGS.has(tag))) {
       err(`${label}: invalid tags array`);
     }
-    if (typeof t.icon !== "string" || !t.icon.startsWith("assets/tokens/")) {
-      err(`${label}: icon must be a relative path under assets/tokens/`);
-    } else {
-      const iconPath = path.join(root, t.icon);
-      if (!fs.existsSync(iconPath)) {
-        err(`${label}: missing icon file ${t.icon}`);
-      } else {
-        const size = fs.statSync(iconPath).size;
-        if (size === 0 || size > MAX_ICON_BYTES) {
-          err(`${label}: icon file size ${size} B out of bounds (1..${MAX_ICON_BYTES})`);
-        }
-      }
-    }
+    validateIcon(t.icon, label, "assets/tokens/");
 
     const uniqKey = `${t.code}:${t.issuer ?? ""}:${t.contract ?? ""}`;
     if (seenKeys.has(uniqKey)) err(`${label}: duplicate token entry ${uniqKey}`);
@@ -95,8 +172,11 @@ if (protocolsDoc) {
     if (typeof p.name !== "string" || !p.name.trim()) err(`${label}: name required`);
     if (!VALID_CATEGORIES.has(p.category)) err(`${label}: invalid category "${p.category}"`);
     if (typeof p.website !== "string" || !p.website.startsWith("https://")) err(`${label}: website must be https://`);
+    if (p.icon != null) validateIcon(p.icon, label, "assets/");
   }
 }
+
+warnOrphans("assets");
 
 if (errors.length > 0) {
   console.error(`Validation failed with ${errors.length} error(s):`);
