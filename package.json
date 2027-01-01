@@ -1,0 +1,21 @@
+{
+  "name": "@seidar/token-lists",
+  "version": "0.1.0",
+  "description": "Community-maintained verified Stellar mainnet token metadata, logo overrides, and protocol registry",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs"
+  },
+  "files": [
+    "lists",
+    "schemas",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

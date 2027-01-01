@@ -1,0 +1,22 @@
+name: Token / Protocol Listing Request
+description: Request adding or updating a verified Stellar token or protocol entry
+labels: ["token-list"]
+body:
+  - type: input
+    id: symbol
+    attributes:
+      label: Token Code or Protocol Name
+    validations:
+      required: true
+  - type: input
+    id: contract
+    attributes:
+      label: Mainnet SAC Contract (C...) or Issuer (G...)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official stellar.toml & Stellar Expert URL
+    validations:
+      required: true

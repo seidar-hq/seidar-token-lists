@@ -1,0 +1,195 @@
+{
+  "name": "Seidar Stellar Mainnet Curated Token List",
+  "network": "mainnet",
+  "version": { "major": 1, "minor": 0, "patch": 0 },
+  "updatedAt": "2026-12-29T00:00:00.000Z",
+  "tokens": [
+    {
+      "code": "XLM",
+      "name": "Stellar Lumens",
+      "decimals": 7,
+      "assetType": "native",
+      "issuer": null,
+      "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "domain": "stellar.org",
+      "icon": "assets/tokens/xlm.png",
+      "tags": ["native", "pinned-icon"]
+    },
+    {
+      "code": "USDC",
+      "name": "USD Coin",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "domain": "centre.io",
+      "icon": "assets/tokens/usdc.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "EURC",
+      "name": "Euro Coin",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": null,
+      "contract": null,
+      "domain": "circle.com",
+      "icon": "assets/tokens/eurc.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "AQUA",
+      "name": "AQUA",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+      "domain": "aqua.network",
+      "icon": "assets/tokens/aqua.png",
+      "tags": ["defi", "governance", "pinned-icon"]
+    },
+    {
+      "code": "BLND",
+      "name": "Blend",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": null,
+      "contract": null,
+      "domain": "blend.capital",
+      "icon": "assets/tokens/blnd.png",
+      "tags": ["defi", "governance", "pinned-icon"]
+    },
+    {
+      "code": "EURX",
+      "name": "Decentralized EUR Coin",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": null,
+      "contract": null,
+      "domain": "fxdao.io",
+      "icon": "assets/tokens/eurx.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "GBPX",
+      "name": "Decentralized GBP Coin",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": null,
+      "contract": null,
+      "domain": "fxdao.io",
+      "icon": "assets/tokens/gbpx.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "OUSD",
+      "name": "Orbit USD",
+      "decimals": 7,
+      "assetType": "credit_alphanum4",
+      "issuer": null,
+      "contract": null,
+      "domain": null,
+      "icon": "assets/tokens/ousd.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "PYUSD",
+      "name": "PayPal USD",
+      "decimals": 7,
+      "assetType": "credit_alphanum12",
+      "issuer": null,
+      "contract": null,
+      "domain": "paypal.com",
+      "icon": "assets/tokens/pyusd.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "USDGLO",
+      "name": "Glo Dollar",
+      "decimals": 7,
+      "assetType": "credit_alphanum12",
+      "issuer": null,
+      "contract": null,
+      "domain": "glodollar.org",
+      "icon": "assets/tokens/usdglo.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "USDT0",
+      "name": "USDT0",
+      "decimals": 7,
+      "assetType": "soroban",
+      "issuer": null,
+      "contract": null,
+      "domain": null,
+      "icon": "assets/tokens/usdt0.png",
+      "tags": ["stablecoin", "pinned-icon"]
+    },
+    {
+      "code": "USTRY",
+      "name": "Etherfuse USTRY",
+      "decimals": 7,
+      "assetType": "credit_alphanum12",
+      "issuer": null,
+      "contract": null,
+      "domain": "etherfuse.com",
+      "icon": "assets/tokens/ustry.png",
+      "tags": ["rwa", "pinned-icon"]
+    },
+    {
+      "code": "CETES",
+      "name": "Etherfuse CETES",
+      "decimals": 7,
+      "assetType": "credit_alphanum12",
+      "issuer": null,
+      "contract": null,
+      "domain": "etherfuse.com",
+      "icon": "assets/tokens/cetes.png",
+      "tags": ["rwa", "pinned-icon"]
+    },
+    {
+      "code": "BENJI",
+      "name": "Franklin OnChain U.S. Government Money Fund",
+      "decimals": 7,
+      "assetType": "credit_alphanum12",
+      "issuer": null,
+      "contract": null,
+      "domain": "franklintempleton.com",
+      "icon": "assets/tokens/benji.png",
+      "tags": ["rwa", "pinned-icon"]
+    },
+    {
+      "code": "SOLVBTC",
+      "name": "SolvBTC",
+      "decimals": 7,
+      "assetType": "soroban",
+      "issuer": null,
+      "contract": null,
+      "domain": "solv.finance",
+      "icon": "assets/tokens/solvbtc.png",
+      "tags": ["btc", "pinned-icon"]
+    },
+    {
+      "code": "XSOLVBTC",
+      "name": "xSolvBTC",
+      "decimals": 7,
+      "assetType": "soroban",
+      "issuer": null,
+      "contract": null,
+      "domain": "solv.finance",
+      "icon": "assets/tokens/xsolvbtc.png",
+      "tags": ["btc", "pinned-icon"]
+    },
+    {
+      "code": "USPC",
+      "name": "USPC",
+      "decimals": 7,
+      "assetType": "soroban",
+      "issuer": null,
+      "contract": null,
+      "domain": null,
+      "icon": "assets/tokens/uspc.svg",
+      "tags": ["stablecoin", "pinned-icon"]
+    }
+  ]
+}

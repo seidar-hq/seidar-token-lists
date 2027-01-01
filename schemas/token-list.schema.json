@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seidar Stellar Token List",
+  "type": "object",
+  "required": ["name", "network", "version", "updatedAt", "tokens"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "network": { "type": "string", "enum": ["mainnet", "testnet"] },
+    "version": {
+      "type": "object",
+      "required": ["major", "minor", "patch"],
+      "properties": {
+        "major": { "type": "integer", "minimum": 0 },
+        "minor": { "type": "integer", "minimum": 0 },
+        "patch": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "decimals", "assetType", "icon", "tags"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "decimals": { "type": "integer", "minimum": 0, "maximum": 18 },
+          "assetType": { "type": "string", "enum": ["native", "credit_alphanum4", "credit_alphanum12", "soroban"] },
+          "issuer": { "type": ["string", "null"], "pattern": "^G[A-Z2-7]{55}$" },
+          "contract": { "type": ["string", "null"], "pattern": "^C[A-Z2-7]{55}$" },
+          "domain": { "type": ["string", "null"] },
+          "icon": { "type": "string", "minLength": 1 },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["native", "stablecoin", "rwa", "defi", "btc", "governance", "pinned-icon"] }
+          }
+        }
+      }
+    }
+  }
+}

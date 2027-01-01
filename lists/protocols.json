@@ -1,0 +1,20 @@
+{
+  "name": "Seidar Stellar DeFi Protocol Registry",
+  "network": "mainnet",
+  "updatedAt": "2026-12-29T00:00:00.000Z",
+  "protocols": [
+    { "id": "blend", "name": "Blend v2", "category": "lending", "website": "https://blend.capital" },
+    { "id": "xoxno", "name": "XOXNO", "category": "lending", "website": "https://xoxno.com" },
+    { "id": "precept", "name": "Templar Precept", "category": "lending", "website": "https://templarprotocol.org" },
+    { "id": "soroswap", "name": "Soroswap", "category": "dex", "website": "https://soroswap.finance" },
+    { "id": "aquarius", "name": "Aquarius", "category": "dex", "website": "https://aqua.network" },
+    { "id": "phoenix", "name": "Phoenix", "category": "dex", "website": "https://phoenix-hub.io" },
+    { "id": "sushi", "name": "Sushi V3", "category": "dex", "website": "https://sushi.com" },
+    { "id": "comet", "name": "Comet", "category": "dex", "website": "https://cometdex.io" },
+    { "id": "curve", "name": "Curve", "category": "dex", "website": "https://curve.fi" },
+    { "id": "defindex", "name": "DeFindex", "category": "vaults", "website": "https://defindex.io" },
+    { "id": "upshift", "name": "Upshift", "category": "vaults", "website": "https://upshift.finance" },
+    { "id": "sentora", "name": "Sentora", "category": "vaults", "website": "https://sentora.com" },
+    { "id": "zenex", "name": "Zenex", "category": "perps", "website": "https://zenex.trade" }
+  ]
+}
