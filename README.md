@@ -16,6 +16,11 @@ Community-maintained, CI-validated registry of verified Stellar mainnet tokens, 
 npm test
 ```
 
+Referenced token icons and any optional protocol icons must be non-empty local files.
+The validator keeps the existing 200 KiB size limit and checks PNG and WebP signatures
+and the SVG root element. This is a format check, not full image decoding or SVG
+sanitization. Unreferenced files in `assets/` produce warnings for review.
+
 ## Contributing a Token or Icon Fix
 
 1. Fork this repository and create a branch.
